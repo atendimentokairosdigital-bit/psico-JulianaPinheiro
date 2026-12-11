@@ -201,6 +201,15 @@ h1,h2,h3,.sig,.deck h3{text-align:center}
 .solo{max-width:780px;text-align:center}
 .solo p{margin-left:auto;margin-right:auto}
 .solo .faith{border-left:0;padding-left:0;margin:0 auto 28px;display:inline-block;border-bottom:2px solid var(--yel-d);padding-bottom:6px}
+
+/* ===== Fundo igual ao da apresentação em todo o site + ícone Ψ no Sobre ===== */
+html{background:color-mix(in srgb,var(--lilac-l) 75%,var(--bg))}
+.psico,.life,.analise,.how,.faq,.contact,#sobre,#formacao,#agendar,footer{background:transparent!important;animation:none!important}
+.hero{animation:none!important;background:transparent!important}
+#sobre{position:relative;overflow:hidden;isolation:isolate}
+#sobre:before{content:"\03A8";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-weight:600;font-size:min(78vw,560px);line-height:1;color:var(--lilac);opacity:.08;z-index:-1;pointer-events:none;animation:psi 12s ease-in-out infinite}
+@keyframes psi{50%{transform:translate(-50%,-53%) rotate(-3deg) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){#sobre:before{animation:none}}
 </style></head><body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="wrap bar">
