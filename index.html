@@ -154,13 +154,50 @@ body{background:transparent}
 .js .rv{opacity:0;translate:0 26px;transition:opacity .8s ease var(--d,0s),translate .8s ease var(--d,0s),transform .3s ease,box-shadow .3s ease}
 .js .rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none;transition:none}.blobs i,.photo,.photo:before,.wa{animation:none}.stage .more{transition:none}}
+/* ===== Mais movimento + blocos com transparência leve ===== */
+:root{--glass:rgba(255,255,255,.38);--glass-b:rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(39,32,49,.42);--glass-b:rgba(255,255,255,.14)}}
+:root[data-theme="dark"]{--glass:rgba(39,32,49,.42);--glass-b:rgba(255,255,255,.14)}
+.blobs i{opacity:.85;animation-duration:18s}
+.blobs i:nth-child(4){background:#e9d3f0;width:34vmax;height:34vmax;top:55%;left:-14%;animation-duration:26s;animation-delay:-5s}
+.blobs i:nth-child(5){background:#fbe3c4;width:28vmax;height:28vmax;top:8%;right:8%;animation-duration:32s;animation-delay:-18s}
+@keyframes drift{0%{transform:translate(0,0) scale(1) rotate(0)}33%{transform:translate(10vw,8vh) scale(1.15) rotate(20deg)}66%{transform:translate(-4vw,16vh) scale(.92) rotate(-10deg)}100%{transform:translate(-8vw,4vh) scale(1.08) rotate(8deg)}}
+.hero,.psico,.analise,.how,.faq{background-size:200% 200%!important;animation:flow 16s ease-in-out infinite alternate}
+@keyframes flow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.psico{background:linear-gradient(135deg,color-mix(in srgb,var(--grn) 55%,transparent),color-mix(in srgb,var(--yel) 35%,transparent),color-mix(in srgb,var(--lilac-l) 40%,transparent))}
+.analise{background:linear-gradient(135deg,color-mix(in srgb,var(--lilac-l) 60%,transparent),color-mix(in srgb,var(--grn) 35%,transparent),color-mix(in srgb,var(--yel) 30%,transparent))}
+.how{background:linear-gradient(135deg,color-mix(in srgb,var(--yel) 35%,transparent),color-mix(in srgb,var(--lilac-l) 60%,transparent),color-mix(in srgb,var(--grn) 35%,transparent))}
+.faq{background:linear-gradient(135deg,color-mix(in srgb,var(--yel) 55%,transparent),color-mix(in srgb,var(--lilac-l) 50%,transparent),color-mix(in srgb,var(--yel) 40%,transparent))}
+.card,.cal,.side,details,.stage,.slide,.tbl,.tab:not(.on),.life .stages div{background:var(--glass)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--glass-b)}
+.card,.stage,.side,.cal{position:relative;overflow:hidden}
+.card:before,.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none}
+.card:hover:before,.stage:hover:before{transform:translateX(120%)}
+.card,.stage,details{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card:hover,.stage:hover{transform:translateY(-6px) scale(1.015)}
+.stage svg{animation:bob 4s ease-in-out infinite}
+.stage:nth-child(2) svg{animation-delay:-1s}.stage:nth-child(3) svg{animation-delay:-2s}.stage:nth-child(4) svg{animation-delay:-3s}
+@keyframes bob{50%{translate:0 -5px}}
+h2{background:linear-gradient(90deg,var(--lilac),color-mix(in srgb,var(--lilac) 60%,#d48fb8),var(--lilac));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+.tag{animation:pop .6s both}.tag:nth-child(2){animation-delay:.1s}.tag:nth-child(3){animation-delay:.2s}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+header{transition:box-shadow .3s,background .3s}header.scrolled{box-shadow:0 8px 24px rgba(138,107,159,.14);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),var(--yel-d),var(--grn-d))}
+.js .rv{translate:0 34px;scale:.97;filter:blur(6px);transition:opacity .9s ease var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .9s ease var(--d,0s),filter .9s ease var(--d,0s),transform .45s ease,box-shadow .45s ease}
+.js .rv.in{scale:1;filter:none}
+.js .rv.fl{translate:-40px 0}.js .rv.fr{translate:40px 0}.js .rv.fl.in,.js .rv.fr.in{translate:0 0}
+.days button{transition:transform .2s,background .2s}.days button:not(:disabled):hover{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.hero,.psico,.analise,.how,.faq,.stage svg,h2,.btn:after,.tag{animation:none!important}.js .rv{filter:none;scale:1;translate:none}.card:before,.stage:before{display:none}}
 </style></head><body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="wrap bar">
 <a class="brand hbrand" href="#inicio"><span class="mark" id="mark" aria-hidden="true"></span><span>Juliana Pinheiro<small>Psicopedagogia e Psicanálise</small></span></a>
 <nav id="menu" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#psicopedagogia">Psicopedagogia</a><a href="#psicanalise">Psicanálise</a><a href="#diferenca">Diferenças</a><a href="#formacao">Formação</a><a href="#atendimento">Atendimentos</a><a href="#agendar">Agendar</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="btn" href="https://wa.me/5521986846526" target="_blank" rel="noopener">Fale comigo</a><button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-</div></header>
+</div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="pg1">
 <section class="hero" id="inicio"><div class="wrap">
@@ -296,6 +333,12 @@ var p1=$('#pg1'),p2=$('#pg2'),ttl=document.title;
 function route(){var v=location.hash==='#diferenca';p1.hidden=v;p2.hidden=!v;document.title=v?'Diferença entre Psicopedagogia e Psicanálise | Juliana Pinheiro':ttl;if(v){window.scrollTo(0,0)}else if(location.hash.length>1){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}}
 addEventListener('hashchange',route);route();
 document.querySelectorAll('.stage,.slide').forEach(function(s){s.addEventListener('click',function(){var o=s.classList.toggle('open');s.setAttribute('aria-expanded',o)});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}})});
+var hd=$('header'),pr=$('.progress'),ph=$('.photo'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle('scrolled',y>10);pr.style.transform='scaleX('+(h>0?y/h:0)+')';if(ph&&!rm)ph.style.translate='0 '+Math.min(y*.12,80)+'px'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+document.querySelectorAll('.two>*:first-child,.decks>*:first-child').forEach(function(e){e.classList.add('rv','fl')});
+document.querySelectorAll('.two>*:last-child,.decks>*:last-child').forEach(function(e){e.classList.add('rv','fr')});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.fl,.fr').forEach(function(e){io2.observe(e)})}else{document.querySelectorAll('.fl,.fr').forEach(function(e){e.classList.add('in')})}
 $('#mark').style.backgroundImage='url('+$('.logo').src+')';
 var nav=$('#menu'),bg=$('.burger');
 bg.addEventListener('click',function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
