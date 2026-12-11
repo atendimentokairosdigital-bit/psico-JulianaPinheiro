@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#8a6b9f">
 <meta name="description" content="Psicopedagogia e atendimento com orientação psicanalítica. Aprendizagem e desenvolvimento ao longo da vida. Atendimento online e domiciliar.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=Manrope:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#fcfaf7;--ink:#3f3548;--soft:#6b6075;--lilac:#8a6b9f;--lilac-l:#eee8f4;--yel:#f7ebbf;--yel-d:#c9a24a;--grn:#e0eadb;--grn-d:#6f8f6a;--line:#e6dfea;--card:#fff;--btn:#7d5d93;--btn-t:#fff;
 --serif:"Fraunces",Georgia,serif;--sans:"Nunito Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -249,6 +249,19 @@ html{background:color-mix(in srgb,var(--lilac-l) 75%,var(--bg))}
 .btn.wa{position:fixed;left:auto;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));overflow:visible;width:60px;height:60px;padding:0;display:grid;place-items:center;background:#25d366;background-image:none;z-index:40;transition:transform .25s}
 .btn.wa:after{display:none}
 .btn.wa:hover{transform:scale(1.08);box-shadow:0 10px 26px rgba(37,211,102,.45)}
+
+.dev{margin:18px auto 0;display:flex;justify-content:center}
+.dev a.kbadge{color:var(--soft);font-weight:400;background:none}
+.kbadge{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--soft);font-size:.78rem;letter-spacing:.04em}
+.klogo{display:inline-flex;align-items:center;gap:10px;background:#5A1229;padding:9px 16px 9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(90,18,41,.25);transition:transform .3s,box-shadow .3s}
+.kbadge:hover .klogo{transform:translateY(-2px);box-shadow:0 10px 24px rgba(90,18,41,.35)}
+.klogo svg{width:46px;height:22px;display:block;flex:none}
+.kname{display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#F2E6DC}
+.kname b{font-family:"Fraunces",serif;font-weight:700;font-size:20px;line-height:.9}
+.kname small{font-family:"Manrope",sans-serif;font-weight:600;font-size:6.5px;letter-spacing:.55em;margin-right:-.55em}
+.btn.wa{animation:pulse 2.6s ease-out infinite,wfloat 3.2s ease-in-out infinite}
+@keyframes wfloat{50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.btn.wa{animation:none}}
 </style></head><body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="wrap bar">
@@ -381,7 +394,7 @@ html{background:color-mix(in srgb,var(--lilac-l) 75%,var(--bg))}
 <div style="text-align:center;margin-top:56px"><h3>Ficou em dúvida sobre qual caminho escolher?</h3><p style="margin-left:auto;margin-right:auto">Me chame no WhatsApp e conversamos sobre o que faz sentido para você ou para a sua família.</p><a class="btn" href="https://wa.me/5521986846526" target="_blank" rel="noopener">Entre em contato e agende seu atendimento</a></div>
 </div></section>
 </main>
-<footer><div class="wrap">Juliana Pinheiro · Psicopedagogia e Psicanálise · Atendimentos particulares<p class="dev">Desenvolvido por <a href="https://www.instagram.com/agencia.kairosdigital/" target="_blank" rel="noopener">Kairós Digital</a></p></div></footer>
+<footer><div class="wrap">Juliana Pinheiro · Psicopedagogia e Psicanálise · Atendimentos particulares<div class="dev"><a class="kbadge" href="https://www.instagram.com/agencia.kairosdigital/" target="_blank" rel="noopener" aria-label="Desenvolvido por Kairós Digital"><span class="kby">Desenvolvido por</span><span class="klogo"><svg viewBox="-20 10 270 120" aria-hidden="true"><polygon points="82.6,30 112.6,30 100.0,58 70.0,58" fill="#F2E6DC"/><polygon points="40.0,58 70.0,58 57.4,86 27.4,86" fill="#F2E6DC"/><polygon points="57.4,86 87.4,86 74.8,114 44.8,114" fill="#E6BA05"/><polygon points="-2.6,86 27.4,86 14.8,114 -15.2,114" fill="#F2E6DC" fill-opacity="0.45"/><polygon points="96,126 124,126 174.4,14 146.4,14" fill="#F2E6DC"/><polygon points="143,84 212,14 246,14 150,112" fill="#F2E6DC"/><polygon points="160,100 176,84 240,126 206,126" fill="#F2E6DC"/></svg><span class="kname"><b>Kairós</b><small>DIGITAL</small></span></span></a></div></div></footer>
 <a class="btn wa" href="https://wa.me/5521986846526" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.68a11.82 11.82 0 005.64 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44zM12.05 21.74h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.8 1 1.02-3.7-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.89-9.86 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
 <script>
 (function(){
