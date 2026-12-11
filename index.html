@@ -245,6 +245,10 @@ html{background:color-mix(in srgb,var(--lilac-l) 75%,var(--bg))}
 .dev{margin:10px auto 0;max-width:none;font-size:.8rem;letter-spacing:.04em;color:var(--soft);opacity:.85}
 .dev a{color:var(--lilac);font-weight:700;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}
 .dev a:hover{background-size:100% 1px}
+
+.btn.wa{position:fixed;left:auto;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));overflow:visible;width:60px;height:60px;padding:0;display:grid;place-items:center;background:#25d366;background-image:none;z-index:40;transition:transform .25s}
+.btn.wa:after{display:none}
+.btn.wa:hover{transform:scale(1.08);box-shadow:0 10px 26px rgba(37,211,102,.45)}
 </style></head><body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header><div class="wrap bar">
